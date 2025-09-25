@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperMercado Ofertas - Promoções Incríveis</title>
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Cabeçalho - Tema Vermelho */
+        header {
+            background: linear-gradient(135deg, #c62828 0%, #d32f2f 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #d32f2f;
+            border: none;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        
+        .user-actions a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .user-actions i {
+            margin-right: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Banner promocional */
+        .banner {
+            background: linear-gradient(rgba(198, 40, 40, 0.7), rgba(211, 47, 47, 0.7)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff5722;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Seção de ofertas */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 20px;
+            color: #c62828;
+            font-size: 1.8rem;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: #d32f2f;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            min-height: 50px;
+        }
+        
+        .product-price {
+            color: #c62828;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        .product-old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .add-to-cart {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #b71c1c;
+        }
+        
+        /* Rodapé */
+        footer {
+            background: #c62828;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #e0e0e0;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .search-bar {
+                max-width: 100%;
+                margin: 0 0 15px;
+            }
+            
+            .user-actions {
+                margin-top: 10px;
+            }
+            
+            .banner {
+                padding: 50px 20px;
+            }
+            
+            .banner h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Adicionando Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-shopping-cart"></i>
+                    Mercado Zebu<i class="logo.png" style="margin-left: 5px; color: #76c043;"></i>
+                    <img src="logo.png" alt="Logo do Mercado ZEBU" style="height: 80px; margin-left: 30px;">
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="O que você está procurando?">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="user-actions">
+                    <a href="#"><i class="fas fa-user"></i> Minha Conta</a>
+                    <a href="#"><i class="fas fa-heart"></i> Favoritos</a>
+                    <a href="#"><i class="fas fa-shopping-bag"></i> Carrinho</a>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Ofertas da Semana</a></li>
+                    <li><a href="#hortifruti">Hortifruti</a></li>
+                    <li><a href="#carnes">Carnes</a></li>
+                    <li><a href="#laticinios">Laticínios</a></li>
+                    <li><a href="#bebidas">Bebidas</a></li>
+                    <li><a href="#limpeza">Limpeza</a></li>
+                    <li><a href="#padaria">Padaria</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  
+
+        <!-- Seção de Ofertas -->
+        <h2 class="section-title">Destaques da Semana</h2>
+        
+        <!-- Categorias para trocar o conteúdo -->
+        <div class="categories">
+            <button class="category-btn active" data-category="all">Todos</button>
+            <button class="category-btn" data-category="hortifruti">Hortifruti</button>
+            <button class="category-btn" data-category="carnes">Carnes</button>
+            <button class="category-btn" data-category="laticinios">Laticínios</button>
+            <button class="category-btn" data-category="bebidas">Bebidas</button>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid">
+            <!-- Hortifruti - 10 produtos -->
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <!-- TROQUE A IMAGEM AQUI: substitua o link abaixo pela URL da sua imagem -->
+                   <img src="ter.gif" alt="Maçã Gala">
+
+       
+                    
+                
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="ban.jpeg" alt="Bananas">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Banana Prata - Kg</h3>
+                    <p class="product-price">R$ 3,49</p>
+                    <p class="product-old-price">R$ 4,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="lar.jpeg" alt="Laranjas">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Laranja Pera - Kg</h3>
+                    <p class="product-price">R$ 2,99</p>
+                    <p class="product-old-price">R$ 3,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="mor.jpeg" alt="Morangos">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Morango - Bandeja 500g</h3>
+                    <p class="product-price">R$ 8,99</p>
+                    <p class="product-old-price">R$ 12,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="aba.jpeg" alt="Abacaxi">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Abacaxi - Unidade</h3>
+                    <p class="product-price">R$ 5,99</p>
+                    <p class="product-old-price">R$ 7,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1591872203534-278fc084969e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Uvas">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Uva Itália - Kg</h3>
+                    <p class="product-price">R$ 9,99</p>
+                    <p class="product-old-price">R$ 12,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1574856344991-aaa31b6f4ce3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Mamão">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Mamão Papaya - Unidade</h3>
+                    <p class="product-price">R$ 4,49</p>
+                    <p class="product-old-price">R$ 5,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1591872203534-278fc084969e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Melancia">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Melancia - Fatia 2kg</h3>
+                    <p class="product-price">R$ 7,99</p>
+                    <p class="product-old-price">R$ 9,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Limão">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Limão Taiti - Kg</h3>
+                    <p class="product-price">R$ 2,49</p>
+                    <p class="product-old-price">R$ 3,49</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="hortifruti">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Abacate">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Abacate - Kg</h3>
+                    <p class="product-price">R$ 6,99</p>
+                    <p class="product-old-price">R$ 8,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <!-- Carnes - 10 produtos -->
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1603048297172-c92544793d59?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Peito de Frango">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Peito de Frango - Kg</h3>
+                    <p class="product-price">R$ 12,99</p>
+                    <p class="product-old-price">R$ 15,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1625943554495-b6c72f7e6d2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bacon">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Bacon Fatiado - 500g</h3>
+                    <p class="product-price">R$ 15,90</p>
+                    <p class="product-old-price">R$ 19,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1598214886806-c87b84b7078b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Picanha">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Picanha Bovino - Kg</h3>
+                    <p class="product-price">R$ 39,90</p>
+                    <p class="product-old-price">R$ 49,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1603048297172-c92544793d59?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Linguiça">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Linguiça Toscana - Kg</h3>
+                    <p class="product-price">R$ 18,90</p>
+                    <p class="product-old-price">R$ 22,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1625943554495-b6c72f7e6d2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Alcatra">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Alcatra Bovino - Kg</h3>
+                    <p class="product-price">R$ 32,90</p>
+                    <p class="product-old-price">R$ 38,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1598214886806-c87b84b7078b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Coxa de Frango">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Coxa de Frango - Kg</h3>
+                    <p class="product-price">R$ 9,99</p>
+                    <p class="product-old-price">R$ 12,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1603048297172-c92544793d59?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Costela Suína">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Costela Suína - Kg</h3>
+                    <p class="product-price">R$ 22,90</p>
+                    <p class="product-old-price">R$ 26,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1625943554495-b6c72f7e6d2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Filé Mignon">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Filé Mignon - Kg</h3>
+                    <p class="product-price">R$ 49,90</p>
+                    <p class="product-old-price">R$ 59,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1598214886806-c87b84b7078b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Carne Moída">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Carne Moída - Kg</h3>
+                    <p class="product-price">R$ 24,90</p>
+                    <p class="product-old-price">R$ 29,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="carnes">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1603048297172-c92544793d59?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Salsicha">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Salsicha Hot Dog - 500g</h3>
+                    <p class="product-price">R$ 8,99</p>
+                    <p class="product-old-price">R$ 10,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <!-- Laticínios - 10 produtos -->
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Queijo Mussarela">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Queijo Mussarela - 500g</h3>
+                    <p class="product-price">R$ 18,90</p>
+                    <p class="product-old-price">R$ 22,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Leite">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Leite Integral - 1L</h3>
+                    <p class="product-price">R$ 4,49</p>
+                    <p class="product-old-price">R$ 5,49</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Iogurte">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Iogurte Natural - 500g</h3>
+                    <p class="product-price">R$ 6,99</p>
+                    <p class="product-old-price">R$ 8,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Manteiga">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Manteiga com Sal - 200g</h3>
+                    <p class="product-price">R$ 7,99</p>
+                    <p class="product-old-price">R$ 9,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Requeijão">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Requeijão Cremoso - 200g</h3>
+                    <p class="product-price">R$ 5,99</p>
+                    <p class="product-old-price">R$ 7,49</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Sorvete">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Sorvete de Chocolate - 2L</h3>
+                    <p class="product-price">R$ 24,90</p>
+                    <p class="product-old-price">R$ 29,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Queijo Prato">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Queijo Prato - 500g</h3>
+                    <p class="product-price">R$ 19,90</p>
+                    <p class="product-old-price">R$ 23,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Leite Condensado">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Leite Condensado - 395g</h3>
+                    <p class="product-price">R$ 4,79</p>
+                    <p class="product-old-price">R$ 5,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cream Cheese">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cream Cheese - 150g</h3>
+                    <p class="product-price">R$ 6,49</p>
+                    <p class="product-old-price">R$ 7,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laticinios">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Iogurte Grego">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Iogurte Grego - 170g</h3>
+                    <p class="product-price">R$ 3,99</p>
+                    <p class="product-old-price">R$ 4,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <!-- Bebidas - 10 produtos -->
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1553452116-8b684e6e9cb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Refrigerante">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Refrigerante Cola - 2L</h3>
+                    <p class="product-price">R$ 6,49</p>
+                    <p class="product-old-price">R$ 8,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cerveja">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cerveja Pilsen - 6 Unid.</h3>
+                    <p class="product-price">R$ 14,99</p>
+                    <p class="product-old-price">R$ 18,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1553452116-8b684e6e9cb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Suco">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Suco de Laranja - 1L</h3>
+                    <p class="product-price">R$ 7,99</p>
+                    <p class="product-old-price">R$ 9,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Vinho">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Vinho Tinto Seco - 750ml</h3>
+                    <p class="product-price">R$ 24,90</p>
+                    <p class="product-old-price">R$ 29,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1553452116-8b684e6e9cb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Água">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Água Mineral - 500ml</h3>
+                    <p class="product-price">R$ 1,49</p>
+                    <p class="product-old-price">R$ 1,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Energético">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Energético - 250ml</h3>
+                    <p class="product-price">R$ 8,99</p>
+                    <p class="product-old-price">R$ 10,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1553452116-8b684e6e9cb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Refrigerante Guaraná">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Refrigerante Guaraná - 2L</h3>
+                    <p class="product-price">R$ 6,49</p>
+                    <p class="product-old-price">R$ 8,99</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cachaça">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cachaça Prata - 1L</h3>
+                    <p class="product-price">R$ 12,90</p>
+                    <p class="product-old-price">R$ 15,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1553452116-8b684e6e9cb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Chá">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Chá Verde - 1,5L</h3>
+                    <p class="product-price">R$ 4,99</p>
+                    <p class="product-old-price">R$ 6,49</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Whisky">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Whisky - 1L</h3>
+                    <p class="product-price">R$ 89,90</p>
+                    <p class="product-old-price">R$ 99,90</p>
+                    <button class="add-to-cart">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SuperMercado Ofertas</h3>
+                    <p>O melhor mercado online com as melhores ofertas e promoções. Entregamos em toda a cidade!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Nossas Lojas</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Atendimento</h3>
+                    <ul>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Política de Entrega</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Fale Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 4004-4004</li>
+                        <li><i class="fas fa-envelope"></i> contato@superofertas.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SuperMercado Ofertas. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade para filtrar produtos por categoria
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove a classe active de todos os botões
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Adiciona a classe active ao botão clicado
+                    this.classList.add('active');
+                    
+                    const selectedCategory = this.getAttribute('data-category');
+                    
+                    // Mostra/oculta produtos conforme a categoria selecionada
+                    productCards.forEach(card => {
+                        if (selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Simulação de adicionar ao carrinho
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productTitle = this.parentElement.querySelector('.product-title').textContent;
+                    alert(`${productTitle} adicionado ao carrinho!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
